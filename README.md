@@ -76,6 +76,38 @@
 | `list_strings` | 列出字符串常量 |
 | `find_hardcoded_secrets` | 扫描硬编码密钥 |
 
+### 🤖 MCP 客户端配置
+
+如需在 AI 工具中使用本插件，需配置包装脚本：
+
+1. 创建包装脚本 `dnspy_mcp_wrapper.py`：
+```python
+import sys, json, urllib.request
+
+URL = "http://127.0.0.1:13338/mcp"
+
+for line in sys.stdin:
+    if not line.strip(): continue
+    req = json.loads(line)
+    data = json.dumps(req).encode()
+    r = urllib.request.Request(URL, data, {'Content-Type': 'application/json'})
+    res = urllib.request.urlopen(r, timeout=30)
+    print(json.dumps(json.loads(res.read())), flush=True)
+```
+
+2. 配置 `mcp_config.json`：
+```json
+{
+    "dnspy": {
+        "command": "python",
+        "args": ["path/to/dnspy_mcp_wrapper.py"],
+        "description": "dnSpy MCP - .NET逆向分析和漏洞扫描（需先启动dnSpy）"
+    }
+}
+```
+
+> ⚠️ **注意**：使用前必须先启动 dnSpy 并加载要分析的程序集
+
 ## 🔧 开发
 
 ### 编译
