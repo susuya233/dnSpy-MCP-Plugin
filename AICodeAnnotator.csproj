@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net5.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <AssemblyName>AICodeAnnotator.x</AssemblyName>
+    <RootNamespace>AICodeAnnotator</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- dnSpy Core Contracts -->
+    <Reference Include="dnSpy.Contracts.DnSpy">
+      <HintPath>..\bin\dnSpy.Contracts.DnSpy.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="dnSpy.Contracts.Logic">
+      <HintPath>..\bin\dnSpy.Contracts.Logic.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- Visual Studio Text assemblies -->
+    <Reference Include="Microsoft.VisualStudio.Text.Data">
+      <HintPath>..\bin\Microsoft.VisualStudio.Text.Data.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Microsoft.VisualStudio.Text.UI">
+      <HintPath>..\bin\Microsoft.VisualStudio.Text.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Microsoft.VisualStudio.Text.UI.Wpf">
+      <HintPath>..\bin\Microsoft.VisualStudio.Text.UI.Wpf.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Microsoft.VisualStudio.CoreUtility">
+      <HintPath>..\bin\Microsoft.VisualStudio.CoreUtility.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- dnlib for .NET metadata -->
+    <Reference Include="dnlib">
+      <HintPath>..\bin\dnlib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- MEF for Export/Import attributes -->
+    <PackageReference Include="System.ComponentModel.Composition" Version="5.0.0" />
+  </ItemGroup>
+
+</Project>
